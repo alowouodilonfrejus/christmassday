@@ -10,7 +10,6 @@ interface SocialButtonProps {
   target?: string;
 }
 
-/** Bouton individuel pour un réseau social. */
 function SocialButton({
   label,
   href,
@@ -46,13 +45,6 @@ interface SocialShareButtonsProps {
   onClose: () => void;
 }
 
-/**
- * Fenêtre de partage social moderne.
- * Utilise Web Share API quand disponible, avec des URLs de partage dédiées
- * et un fallback copie-presse-papiers.
- * Instagram, Snapchat et Messenger ne permettent pas le publipostage direct
- * depuis un site web : on propose la copie du lien ou le partage natif.
- */
 export function SocialShareButtons({
   link,
   recipientName,
@@ -68,7 +60,6 @@ export function SocialShareButtons({
 
   return (
     <>
-      {/* Overlay */}
       <div
         className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"
         onClick={onClose}
@@ -96,9 +87,7 @@ export function SocialShareButtons({
                 e.preventDefault();
                 navigator
                   .share({ title: "Une surprise de Noël", text, url: link })
-                  .catch(() => {
-                    // L'utilisateur a annulé ou le partage a échoué
-                  });
+                  .catch(() => {});
               }}
             />
           ) : null}

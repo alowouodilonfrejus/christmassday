@@ -5,7 +5,6 @@ interface CopyLinkButtonProps {
   link: string;
 }
 
-/** Bouton « Copier le lien » avec retour visuel. */
 export function CopyLinkButton({ link }: CopyLinkButtonProps) {
   const [copied, setCopied] = useState(false);
 

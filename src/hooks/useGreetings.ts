@@ -92,7 +92,7 @@ export function useGreetings(): UseGreetingsReturn {
       const g = await getGreeting(publicId);
       if (!g) {
         setError(
-          "Ce message n'existe plus ou a expiré. Il a peut-être été supprimé ou a atteint sa date de fin.",
+          "Ce message n'existe plus ou a expiré.",
         );
         setGreeting(null);
         return;

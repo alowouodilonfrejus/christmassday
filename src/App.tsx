@@ -28,7 +28,6 @@ const MESSAGES = [
   "Faites un vœu : cette étoile vient de l'entendre.",
 ];
 
-/** Contenu principal de CHRISTMAS GALAXY (inchangé). */
 function MainContent() {
   const { containerRef, engine, failed } = useThreeScene();
   const sound = useSoundManager();
@@ -42,14 +41,12 @@ function MainContent() {
 
   const ready = failed || intro.phase === "done";
 
-  // État du module de vœux personnalisés
   const [shareLink, setShareLink] = useState<string>("");
   const [shareSender, setShareSender] = useState<string>("");
   const [shareRecipient, setShareRecipient] = useState<string>("");
   const [shareMessage, setShareMessage] = useState<string>("");
   const [showShareModal, setShowShareModal] = useState(false);
 
-  // Pas de défilement pendant l'introduction
   useEffect(() => {
     history.scrollRestoration = "manual";
     document.documentElement.style.overflow = ready ? "" : "hidden";
@@ -168,7 +165,6 @@ function MainContent() {
       </main>
       <ChristmasMessage message={message} onClose={closeMessage} />
 
-      {/* Section module de vœux : formulaire + modal de partage */}
       <GreetingForm onSuccess={handleGreetingSuccess} />
       {shareLink && showShareModal && (
         <SocialShareButtons
@@ -187,10 +183,7 @@ export default function App() {
   return (
     <>
       <Routes>
-        {/* Route principale : expérience CHRISTMAS GALAXY */}
         <Route path="/" element={<MainContent />} />
-
-        {/* Route de réception : /greeting/:publicId */}
         <Route path="/greeting/:publicId" element={<GreetingLanding />} />
       </Routes>
     </>

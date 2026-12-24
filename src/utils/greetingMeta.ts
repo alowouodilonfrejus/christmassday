@@ -1,6 +1,3 @@
-/**
- * Met à jour les métadonnées Open Graph / Twitter Cards pour un lien de vœux.
- */
 export function setGreetingMeta(
   publicId: string,
   senderName: string,

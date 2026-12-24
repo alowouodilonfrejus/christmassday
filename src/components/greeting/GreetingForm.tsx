@@ -18,7 +18,6 @@ interface GreetingFormProps {
   }) => void;
 }
 
-/** Section : « Envoie un peu de magie à quelqu'un ✨ » */
 export function GreetingForm({ onSuccess }: GreetingFormProps) {
   const [step, setStep] = useState<"form" | "preview">("form");
   const [senderName, setSenderName] = useState("");
@@ -87,7 +86,7 @@ export function GreetingForm({ onSuccess }: GreetingFormProps) {
   return (
     <section
       id="envoie-magie"
-      className="relative px-4 py-16 sm:px-6 lg:px-8 bg-[#050609]"
+      className="relative px-4 py-20 sm:px-6 lg:px-8 bg-[#050609]"
     >
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-0 left-1/4 w-[700px] h-[700px] bg-rose-900/20 rounded-full blur-[128px]" />
@@ -97,18 +96,18 @@ export function GreetingForm({ onSuccess }: GreetingFormProps) {
       <div className="max-w-2xl mx-auto">
         <div className="mb-8 flex items-center gap-2">
           <Star className="size-5 text-rose-400 animate-bounce drop-shadow-[0_0_10px_rgba(236,72,153,0.7)]" />
-          <span className="text-rose-400 text-xs font-semibold tracking-widest uppercase">
+          <span className="text-rose-400 text-xs font-bold tracking-widest uppercase">
             module de vœux
           </span>
           <Star className="size-5 text-rose-400 animate-bounce drop-shadow-[0_0_10px_rgba(236,72,153,0.7)]" style={{ animationDelay: "0.2s" }} />
         </div>
 
         <h2
-          className="text-[clamp(1.5rem,4vw,2rem)] font-bold tracking-tight text-white mb-4"
+          className="text-[clamp(1.5rem,4vw,2rem)] font-black tracking-tight text-white mb-4"
         >
           Envoie un peu de magie à quelqu&apos;en<span className="text-white">✨</span>
         </h2>
-        <p className="text-slate-400 text-sm leading-relaxed mb-10">
+        <p className="text-slate-400 text-sm leading-relaxed mb-12">
           Rédige un message de Noël personnalisé. Il recevra un lien unique pour
           découvrir sa surprise.
         </p>
@@ -215,22 +214,22 @@ export function GreetingForm({ onSuccess }: GreetingFormProps) {
               <button
                 type="submit"
                 disabled={creating}
-                className="w-full btn-gold px-10 py-4.5 rounded-xl font-bold text-[#1b1204] tracking-wider shadow-[0_0_35px_rgba(255,216,138,0.5)] hover:shadow-[0_0_55px_rgba(255,216,138,0.7)] hover:scale-[1.02] transition-all group relative overflow-hidden"
+                className="w-full btn-gold px-12 py-5 rounded-2xl font-black text-[#1b1204] tracking-wider shadow-[0_0_40px_rgba(255,216,138,0.5)] hover:shadow-[0_0_60px_rgba(255,216,138,0.7)] hover:scale-[1.03] transition-all duration-300 group relative overflow-hidden"
               >
                 <span className="relative z-10 flex items-center justify-center gap-2">
                   {creating ? (
                     <>
-                      <Loader2 className="size-5 animate-spin" />
+                      <Loader2 className="size-6 animate-spin" />
                       Génération…
                     </>
                   ) : (
                     <>
-                      <Send className="size-5" />
+                      <Send className="size-6" />
                       Générer le lien et partager
                     </>
                   )}
                 </span>
-                <span className="absolute -inset-1 bg-gradient-to-r from-rose-500 via-amber-500 to-rose-500 rounded-xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <span className="absolute -inset-0.5 bg-gradient-to-r from-rose-500 via-amber-500 to-rose-500 rounded-2xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </button>
               <p className="text-xs text-slate-500 text-center mt-3">
                 Le destinataire et votre nom sont obligatoires.
@@ -238,11 +237,11 @@ export function GreetingForm({ onSuccess }: GreetingFormProps) {
             </div>
           </form>
         ) : (
-          <div className="text-center animate-in fade-in slide-in-from-top-4 duration-700">
+          <div className="text-center animate-in fade-in slide-in-from-top-4 duration-1000">
             <h3 className="text-[clamp(1.25rem,3vw,1.5rem)] font-bold text-white mb-4">
               Aperçu de vos vœux
             </h3>
-            <div className="max-w-lg mx-auto rounded-3xl bg-white/8 border border-white/12 p-8 sm:p-12 backdrop-blur-xl shadow-2xl mb-8">
+            <div className="max-w-lg mx-auto rounded-3xl bg-white/9 border border-white/12 p-8 sm:p-12 backdrop-blur-2xl shadow-2xl mb-8">
               <h4 className="text-rose-400 font-bold tracking-wider text-sm uppercase mb-3">
                 Joyeux Noël, {recipientName.trim()} !
               </h4>
@@ -255,7 +254,7 @@ export function GreetingForm({ onSuccess }: GreetingFormProps) {
             </div>
             <button
               onClick={resetForm}
-              className="px-8 py-3 rounded-xl border border-white/10 bg-transparent text-slate-300 hover:bg-white/10 hover:text-white transition-all"
+              className="px-10 py-3.5 rounded-xl border border-white/10 bg-transparent text-slate-300 hover:bg-white/10 hover:text-white transition-all"
             >
               Modifier le message
             </button>
