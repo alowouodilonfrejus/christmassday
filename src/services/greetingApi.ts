@@ -1,11 +1,3 @@
-/**
- * Couche d'accès aux données pour les vœux personnalisés.
- *
- * Deux modes sont supportés :
- *  - mode "mock" (par défaut) : stockage dans localStorage, fonctionne immédiatement sans configuration.
- *  - mode "supabase" : stockage distant via Supabase, à activer avec les variables d'environnement.
- */
-
 import type {
   Greeting,
   GreetingCreateRequest,
@@ -22,7 +14,6 @@ const USE_SUPABASE =
   !!import.meta.env.VITE_SUPABASE_URL &&
   !!import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-/** Génère un identifiant public difficile à deviner. */
 function generatePublicId(): string {
   const chars =
     "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789";
@@ -41,8 +32,6 @@ function baseUrl(): string {
 function greetingLink(publicId: string): string {
   return `${baseUrl()}/greeting/${publicId}`;
 }
-
-/** ---------- Mode mock (localStorage) ---------- */
 
 function readMockGreetings(): Greeting[] {
   try {
@@ -73,8 +62,6 @@ function writeMockGreetings(list: Greeting[]): void {
   }
 }
 
-/** ---------- Mode Supabase (optionnel) ---------- */
-
 let supabaseClient: any = null;
 
 function getSupabaseClient(): any {
@@ -90,13 +77,11 @@ function getSupabaseClient(): any {
   }
 }
 
-/** ---------- API publique ---------- */
-
 export async function createGreeting(
   data: GreetingCreateRequest,
 ): Promise<GreetingCreateResponse> {
   const now = Date.now();
-  const expiresAt = now + 30 * 24 * 60 * 60 * 1000; // conservation 30 jours
+  const expiresAt = now + 30 * 24 * 60 * 60 * 1000;
 
   if (USE_SUPABASE) {
     const sb = getSupabaseClient();
@@ -120,7 +105,6 @@ export async function createGreeting(
     return { publicId, link: greetingLink(publicId) };
   }
 
-  // Mode mock
   const greeting: Greeting = {
     publicId: generatePublicId(),
     senderName: data.senderName.trim(),
@@ -165,7 +149,6 @@ export async function getGreeting(
     };
   }
 
-  // Mode mock
   const list = readMockGreetings();
   const g = list.find((x) => x.publicId === publicId);
   if (!g) return null;

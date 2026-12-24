@@ -68,24 +68,25 @@ export function SocialShareButtons({
 
   return (
     <>
+      {/* Overlay */}
       <div
-        className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm"
+        className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm"
         onClick={onClose}
       />
       <div
-        className="fixed left-1/2 top-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/10 bg-white/5 p-6 sm:p-8 shadow-2xl backdrop-blur-md animate-in fade-in zoom-in duration-300"
+        className="fixed left-1/2 top-1/2 z-50 w-full max-w-md -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-white/10 bg-white/8 p-8 sm:p-12 backdrop-blur-xl shadow-2xl animate-in fade-in zoom-in duration-300"
         role="dialog"
         aria-modal="true"
         aria-labelledby="share-modal-title"
       >
-        <h2 id="share-modal-title" className="text-xl font-semibold text-white mb-1">
+        <h2 id="share-modal-title" className="text-xl font-bold text-white mb-1">
           Ton message est prêt !
         </h2>
-        <p className="text-slate-300 text-sm mb-6">
+        <p className="text-slate-300 text-sm mb-8">
           Choisis comment tu souhaites partager tes vœux.
         </p>
 
-        <div className="space-y-3 mb-6">
+        <div className="space-y-3 mb-8">
           {hasWebShare ? (
             <SocialButton
               label="Partager (natif)"
@@ -148,13 +149,13 @@ export function SocialShareButtons({
           />
         </div>
 
-        <div className="border-t border-white/10 pt-5">
+        <div className="border-t border-white/10 pt-8">
           <CopyLinkButton link={link} />
         </div>
 
         <button
           onClick={onClose}
-          className="mt-5 w-full py-2.5 rounded-xl border border-white/10 bg-transparent text-slate-400 hover:bg-white/5 hover:text-white transition-all"
+          className="mt-8 w-full py-3.5 rounded-xl border border-white/10 bg-transparent text-slate-400 hover:bg-white/10 hover:text-white transition-all"
         >
           Fermer
         </button>

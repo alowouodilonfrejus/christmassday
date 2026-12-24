@@ -1,8 +1,5 @@
 /**
  * Met à jour les métadonnées Open Graph / Twitter Cards pour un lien de vœux.
- * À appeler côté client après chargement des données du destinataire.
- * Pour un aperçu complet par les robots des réseaux sociaux, un rendu adapté
- * côté serveur est nécessaire en production (fonction serverless Vercel api/og.ts).
  */
 export function setGreetingMeta(
   publicId: string,

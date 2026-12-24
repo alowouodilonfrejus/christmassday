@@ -124,20 +124,6 @@ function MainContent() {
     intro.replay();
   };
 
-  // Écoute l'événement envoyé par GreetingLanding pour revenir à l'expérience principale
-  useEffect(() => {
-    const onDiscover = () => {
-      setShareLink("");
-      setShareSender("");
-      setShareRecipient("");
-      setShareMessage("");
-      setShowShareModal(false);
-      window.location.href = "/";
-    };
-    window.addEventListener("christmas:discover-galaxy", onDiscover);
-    return () => window.removeEventListener("christmas:discover-galaxy", onDiscover);
-  }, []);
-
   const handleGreetingSuccess = useCallback((data: {
     link: string;
     publicId: string;

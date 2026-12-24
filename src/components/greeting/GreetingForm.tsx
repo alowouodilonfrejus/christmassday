@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { X, Send, Loader2 } from "lucide-react";
+import { Star, X, Send, Loader2 } from "lucide-react";
 import type { GreetingCreateRequest } from "../../types/greeting";
 import {
   DEFAULT_GREETING_MESSAGE,
@@ -87,26 +87,39 @@ export function GreetingForm({ onSuccess }: GreetingFormProps) {
   return (
     <section
       id="envoie-magie"
-      className="relative px-4 py-12 sm:px-6 lg:px-8 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-white/5 via-transparent to-transparent"
+      className="relative px-4 py-16 sm:px-6 lg:px-8 bg-[#050609]"
     >
-      <div className="max-w-2xl mx-auto">
-        {step === "form" ? (
-          <form onSubmit={handleSubmit} className="space-y-5">
-            <h2
-              className="text-[clamp(1.25rem,3vw,1.75rem)] font-semibold tracking-tight text-white"
-            >
-              Envoie un peu de magie à quelqu&apos;en<span className="text-white">✨</span>
-            </h2>
-            <p className="text-slate-300 text-sm leading-relaxed">
-              Rédige un message de Noël personnalisé. Il recevra un lien unique
-              pour découvrir sa surprise.
-            </p>
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute top-0 left-1/4 w-[700px] h-[700px] bg-rose-900/20 rounded-full blur-[128px]" />
+        <div className="absolute bottom-0 right-1/4 w-[700px] h-[700px] bg-amber-900/20 rounded-full blur-[128px]" />
+      </div>
 
-            <div className="space-y-4">
+      <div className="max-w-2xl mx-auto">
+        <div className="mb-8 flex items-center gap-2">
+          <Star className="size-5 text-rose-400 animate-bounce drop-shadow-[0_0_10px_rgba(236,72,153,0.7)]" />
+          <span className="text-rose-400 text-xs font-semibold tracking-widest uppercase">
+            module de vœux
+          </span>
+          <Star className="size-5 text-rose-400 animate-bounce drop-shadow-[0_0_10px_rgba(236,72,153,0.7)]" style={{ animationDelay: "0.2s" }} />
+        </div>
+
+        <h2
+          className="text-[clamp(1.5rem,4vw,2rem)] font-bold tracking-tight text-white mb-4"
+        >
+          Envoie un peu de magie à quelqu&apos;en<span className="text-white">✨</span>
+        </h2>
+        <p className="text-slate-400 text-sm leading-relaxed mb-10">
+          Rédige un message de Noël personnalisé. Il recevra un lien unique pour
+          découvrir sa surprise.
+        </p>
+
+        {step === "form" ? (
+          <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="space-y-5">
               <div>
                 <label
                   htmlFor="recipientName"
-                  className="block text-sm font-medium text-slate-200 mb-1"
+                  className="block text-sm font-medium text-slate-300 mb-2"
                 >
                   Nom du destinataire <span className="text-rose-400">*</span>
                 </label>
@@ -115,8 +128,8 @@ export function GreetingForm({ onSuccess }: GreetingFormProps) {
                   autoComplete="name"
                   value={recipientName}
                   onChange={(e) => handleChange("recipientName", e.target.value)}
-                  placeholder="Charlyze"
-                  className={`w-full px-4 py-3 rounded-xl bg-slate-900/50 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-transparent transition-all disabled:opacity-60 disabled:cursor-not-allowed ${
+                  placeholder="Ahmed"
+                  className={`w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-transparent transition-all disabled:opacity-60 disabled:cursor-not-allowed ${
                     errors?.recipientName ? "border-rose-500" : ""
                   }`}
                   disabled={creating}
@@ -132,7 +145,7 @@ export function GreetingForm({ onSuccess }: GreetingFormProps) {
               <div>
                 <label
                   htmlFor="senderName"
-                  className="block text-sm font-medium text-slate-200 mb-1"
+                  className="block text-sm font-medium text-slate-300 mb-2"
                 >
                   Votre nom <span className="text-rose-400">*</span>
                 </label>
@@ -142,7 +155,7 @@ export function GreetingForm({ onSuccess }: GreetingFormProps) {
                   value={senderName}
                   onChange={(e) => handleChange("senderName", e.target.value)}
                   placeholder="Odilon"
-                  className={`w-full px-4 py-3 rounded-xl bg-slate-900/50 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-transparent transition-all disabled:opacity-60 disabled:cursor-not-allowed ${
+                  className={`w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-transparent transition-all disabled:opacity-60 disabled:cursor-not-allowed ${
                     errors?.senderName ? "border-rose-500" : ""
                   }`}
                   disabled={creating}
@@ -156,7 +169,7 @@ export function GreetingForm({ onSuccess }: GreetingFormProps) {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-sm font-medium text-slate-200 mb-1"
+                  className="block text-sm font-medium text-slate-300 mb-2"
                 >
                   Message personnalisé
                 </label>
@@ -166,7 +179,7 @@ export function GreetingForm({ onSuccess }: GreetingFormProps) {
                   onChange={(e) => handleChange("message", e.target.value)}
                   placeholder="Laissez un mot doux…"
                   rows={4}
-                  className={`w-full px-4 py-3 rounded-xl bg-slate-900/50 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-transparent transition-all disabled:opacity-60 disabled:cursor-not-allowed resize-none ${
+                  className={`w-full px-5 py-4 rounded-xl bg-white/5 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-rose-500/50 focus:border-transparent transition-all disabled:opacity-60 disabled:cursor-not-allowed resize-none ${
                     errors?.message ? "border-rose-500" : ""
                   }`}
                   disabled={creating}
@@ -183,68 +196,69 @@ export function GreetingForm({ onSuccess }: GreetingFormProps) {
               {creatingError && (
                 <div
                   role="alert"
-                  className="rounded-lg bg-rose-900/20 border border-rose-500/30 px-4 py-3 text-rose-300 text-sm flex items-center gap-2 animate-pulse"
+                  className="rounded-lg bg-rose-900/40 border border-rose-500/50 px-5 py-4 text-rose-300 text-sm flex items-center gap-3 animate-pulse"
                 >
-                  <X className="size-4" aria-hidden />
+                  <X className="size-5" aria-hidden />
                   {creatingError}
                   <button
                     onClick={clearError}
                     className="ml-auto text-rose-400 hover:text-rose-300"
                     aria-label="Fermer l'erreur"
                   >
-                    <X className="size-4" />
+                    <X className="size-5" />
                   </button>
                 </div>
               )}
+            </div>
 
-              <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                <button
-                  type="submit"
-                  disabled={creating}
-                  className="w-full sm:w-auto btn-gold px-8 py-3.5 rounded-xl font-semibold text-white tracking-wider shadow-[0_0_20px_rgba(255,216,138,0.35)] hover:shadow-[0_0_30px_rgba(255,216,138,0.55)] transition-all disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
-                >
+            <div className="pt-4">
+              <button
+                type="submit"
+                disabled={creating}
+                className="w-full btn-gold px-10 py-4.5 rounded-xl font-bold text-[#1b1204] tracking-wider shadow-[0_0_35px_rgba(255,216,138,0.5)] hover:shadow-[0_0_55px_rgba(255,216,138,0.7)] hover:scale-[1.02] transition-all group relative overflow-hidden"
+              >
+                <span className="relative z-10 flex items-center justify-center gap-2">
                   {creating ? (
                     <>
-                      <Loader2 className="size-4 animate-spin" />
+                      <Loader2 className="size-5 animate-spin" />
                       Génération…
                     </>
                   ) : (
                     <>
-                      <Send className="size-4" />
+                      <Send className="size-5" />
                       Générer le lien et partager
                     </>
                   )}
-                </button>
-                <p className="text-xs text-slate-400 self-center sm:self-auto">
-                  Le destinataire est obligatoire. Votre nom aussi.
-                </p>
-              </div>
+                </span>
+                <span className="absolute -inset-1 bg-gradient-to-r from-rose-500 via-amber-500 to-rose-500 rounded-xl blur opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </button>
+              <p className="text-xs text-slate-500 text-center mt-3">
+                Le destinataire et votre nom sont obligatoires.
+              </p>
             </div>
           </form>
         ) : (
-          <div className="text-center animate-in fade-in slide-in-from-top-4 duration-500">
-            <h2 className="text-[clamp(1.25rem,3vw,1.75rem)] font-semibold tracking-tight text-white mb-4">
+          <div className="text-center animate-in fade-in slide-in-from-top-4 duration-700">
+            <h3 className="text-[clamp(1.25rem,3vw,1.5rem)] font-bold text-white mb-4">
               Aperçu de vos vœux
-            </h2>
-            <div className="max-w-lg mx-auto rounded-2xl bg-white/5 border border-white/10 p-8 sm:p-12 shadow-2xl backdrop-blur-sm">
-              <h3 className="text-rose-400 font-semibold tracking-wider text-sm uppercase mb-2">
+            </h3>
+            <div className="max-w-lg mx-auto rounded-3xl bg-white/8 border border-white/12 p-8 sm:p-12 backdrop-blur-xl shadow-2xl mb-8">
+              <h4 className="text-rose-400 font-bold tracking-wider text-sm uppercase mb-3">
                 Joyeux Noël, {recipientName.trim()} !
-              </h3>
-              <p className="text-white text-lg leading-relaxed mb-6 italic">
+              </h4>
+              <p className="text-white text-lg leading-relaxed italic mb-4">
                 {previewMessage}
               </p>
               <p className="text-slate-300 text-sm font-medium">
-                De la part de <span className="text-white font-semibold">{senderName.trim()}</span>.
+                De la part de <span className="text-white font-bold">{senderName.trim()}</span>.
               </p>
             </div>
-            <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-              <button
-                onClick={resetForm}
-                className="px-6 py-2.5 rounded-xl border border-slate-700 bg-transparent text-slate-300 hover:bg-white/5 hover:text-white transition-all"
-              >
-                Modifier le message
-              </button>
-            </div>
+            <button
+              onClick={resetForm}
+              className="px-8 py-3 rounded-xl border border-white/10 bg-transparent text-slate-300 hover:bg-white/10 hover:text-white transition-all"
+            >
+              Modifier le message
+            </button>
           </div>
         )}
       </div>
